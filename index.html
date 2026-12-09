@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishna Closet · Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F8F1EC;--cream2:#F1E5DE;--wine:#8B1A24;--wine2:#6E121B;--ink:#2B1A1C;--muted:#7A6266;--line:#E6D6CF;--ok:#3E7B5A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(248,241,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bar img{height:44px;width:auto;}
+.cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--wine);background:transparent;color:var(--wine);padding:9px 16px;border-radius:999px;font-weight:500;transition:background .2s,color .2s}
+.cartbtn:hover{background:var(--wine);color:#fff}
+.cartbtn .n{min-width:22px;height:22px;border-radius:11px;background:var(--wine);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.cartbtn:hover .n{background:#fff;color:var(--wine)}
+.hero{padding:56px 0 28px;text-align:center}
+.hero img{width:min(420px,80vw);}
+.hero p{margin:14px 0 0;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.info span{font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff8}
+.cats{position:sticky;top:64px;z-index:10;background:var(--cream);padding:12px 0;border-bottom:1px solid var(--line)}
+.cats .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats .row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;transition:all .2s}
+.chip.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;padding:28px 0 80px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(139,26,36,.10)}
+.ph{aspect-ratio:4/5;position:relative;background:linear-gradient(160deg,var(--cream2),#EAD9D1);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .mono{font-family:'Bodoni Moda',serif;font-style:italic;font-size:64px;color:var(--wine);opacity:.22}
+.ph .soon{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:#fff;color:var(--wine)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.name{font-family:'Bodoni Moda',serif;font-size:19px;line-height:1.15;margin:0}
+.desc{font-size:13.5px;color:var(--muted);line-height:1.45;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink)}
+.opt.on{border-color:var(--wine);color:var(--wine);font-weight:600;background:#FBF3F1}
+.lbl{font-size:12px;color:var(--muted);width:100%}
+.note{font-size:12px;color:var(--wine)}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.price{font-weight:600;font-size:18px}
+.add{background:var(--wine);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:500;transition:background .2s,transform .1s}
+.add:hover{background:var(--wine2)}.add:active{transform:scale(.97)}
+.add.done{background:var(--ok)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(43,26,28,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-family:'Bodoni Moda',serif;font-weight:500;margin:0;font-size:24px}
+.x{border:0;background:none;font-size:26px;line-height:1;color:var(--ink);width:44px;height:44px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it b{font-weight:500}.it small{display:block;color:var(--muted)}
+.rm{border:0;background:none;color:var(--wine);font-size:13px;padding:4px 0}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.form{padding:14px 20px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#fff}
+.form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form input,.form select{font:inherit;font-size:15px;color:var(--ink);-webkit-text-fill-color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+.form select option{color:var(--ink);background:#fff}
+.form input::placeholder{color:#9C8589;-webkit-text-fill-color:#9C8589}
+.tot{display:flex;justify-content:space-between;font-size:14px}
+.tot.big{font-size:18px;font-weight:600}
+.send{background:#1F8A4C;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.send:disabled{opacity:.45;cursor:not-allowed}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+footer a{color:var(--wine)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:all .25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.body{padding:10px 10px 12px}.name{font-size:16px}.desc{display:none}.price{font-size:15px}.add{padding:8px 12px;font-size:13px}.foot{flex-direction:column;align-items:stretch;gap:8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<img src="logo.png" alt="Krishna Closet">
+<button class="cartbtn" id="openCart" aria-label="Ver mi pedido">Mi pedido <span class="n" id="count">0</span></button>
+</div></header>
+<section class="hero wrap">
+<img src="logo.png" alt="">
+<p>Ropa femenina · Iquique</p>
+<div class="info"><span>Delivery Iquique $2.500</span><span>Alto Hospicio $3.000</span><span>Retiro en Genaro Gallo 2764</span><span>Transferencia o efectivo</span></div>
+</section>
+<nav class="cats" aria-label="Categorías"><div class="wrap row" id="cats"></div></nav>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer><div class="wrap">
+Cambios: prenda en buen estado, con etiqueta y sin detalles.<br>
+Instagram <a href="https://www.instagram.com/krishna.closett/" target="_blank" rel="noopener">@krishna.closett</a> · WhatsApp <a href="https://wa.me/56976221750" target="_blank" rel="noopener">+56 9 7622 1750</a><br>
+<span style="font-size:12px">Catálogo hecho por MAJA</span>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mi pedido">
+<div class="dh"><h2>Mi pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+<div class="items" id="items"></div>
+<div class="form">
+<label>Entrega<select id="ship"><option value="2500">Delivery Iquique (+$2.500)</option><option value="3000">Delivery Alto Hospicio (+$3.000)</option><option value="0">Retiro en Genaro Gallo 2764 (coordinar horario)</option></select></label>
+<label>Pago<select id="pay"><option>Transferencia</option><option>Efectivo</option></select></label>
+<label>Tu nombre<input id="nom" autocomplete="name" placeholder="Nombre y apellido"></label>
+<label id="dirL">Dirección<input id="dir" autocomplete="street-address" placeholder="Calle, número, depto"></label>
+<div class="tot"><span>Prendas</span><span id="sub">$0</span></div>
+<div class="tot"><span>Envío</span><span id="env">$0</span></div>
+<div class="tot big"><span>Total</span><span id="tot">$0</span></div>
+<button class="send" id="send" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar pedido por WhatsApp</button>
+</div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[{"id":1,"n":"Jeans tipo cargo","b":"Bershka","c":"Jeans","p":15990,"s":["42"],"co":["Beige"],"st":"Sí","d":"Jeans estilo cargo, corte ancho, con pretina de elastico","note":"","img":"fotos/p1.jpg"},{"id":2,"n":"Maxi vestido acanalado","b":"Bershka","c":"Vestidos","p":13990,"s":["S"],"co":["Gris"],"st":"Sí","d":"Maxi vestido con abertura abajo, de tela acanalada, amoldeable al cuerpo","note":"","img":"fotos/p2.jpg"},{"id":3,"n":"Mom jeans","b":"Bershka","c":"Jeans","p":15990,"s":["38"],"co":["Animal print"],"st":"Sí","d":"Mom jeans con diseño animal print, corte recto","note":"","img":"fotos/p3.jpg"},{"id":4,"n":"Vestidos sueter","b":"Bershka","c":"Sweaters y chalecos","p":10990,"s":["M","L"],"co":["Gris","Beige"],"st":"Sí","d":"Vestidos sueter, tejido acanalado grueso, cuello alto, calce oversize","note":"","img":"fotos/p4.jpg"},{"id":5,"n":"Top transparente manga larga","b":"Bershka","c":"Tops y poleras","p":10990,"s":["M"],"co":["Verde"],"st":"Sí","d":"Top transparente con corte en v, con vuelos","note":"","img":"fotos/p5.jpg"},{"id":6,"n":"Vestido asimetrico con vuelos","b":"Bershka","c":"Vestidos","p":12990,"s":["XS"],"co":["Verde lima"],"st":"Sí","d":"Vestido largo asimetrico con abierturas en piernas y tirantes finos","note":"","img":"fotos/p6.jpg"},{"id":7,"n":"Vestido negro","b":"Bershka","c":"Vestidos","p":12990,"s":["M"],"co":["Negro"],"st":"Sí","d":"Vestido negro, escote hombros descubiertos y elasticos laterales que arman la cintura","note":"","img":"fotos/p7.jpg"},{"id":8,"n":"Chaqueta estilo cargo","b":"Bershka","c":"Sweaters y chalecos","p":17990,"s":["XS"],"co":["Beige"],"st":"Sí","d":"Chaqueta estilo cargo con bolsillos y tiras decorativas","note":"Calza como M","img":"fotos/p8.jpg"},{"id":9,"n":"Top corset","b":"Bershka","c":"Tops y poleras","p":9990,"s":["XS"],"co":["Verde"],"st":"Sí","d":"Top corset de encaje con tirantes finos","note":"","img":"fotos/p9.jpg"},{"id":10,"n":"Falda","b":"Bershka","c":"Faldas","p":11990,"s":["S"],"co":["Gris"],"st":"Sí","d":"Falda color plateado con detalle de amarre lateral y abertura","note":"","img":"fotos/p10.jpg"},{"id":11,"n":"Top Seamless","b":"Bershka","c":"Tops y poleras","p":8990,"s":["XS"],"co":["Blanco"],"st":"Sí","d":"Tejido acanalado tipo seamless","note":"","img":"fotos/p11.jpg"},{"id":12,"n":"Maxi falda con abertura","b":"Bershka","c":"Faldas","p":9990,"s":["XS"],"co":["Rojo"],"st":"Sí","d":"Estampado floral pequeño con abertura","note":"","img":"fotos/p12.jpg"},{"id":13,"n":"Top seamless manga larga","b":"Bershka","c":"Tops y poleras","p":8990,"s":["XL"],"co":["Rosa"],"st":"Sí","d":"Sin costura, escote en V y manga larga","note":"","img":"fotos/p13.jpg"},{"id":14,"n":"Short push up","b":"Bershka","c":"Shorts","p":9990,"s":["M"],"co":["Rosa"],"st":"Sí","d":"Elasticado con efecto push up","note":"","img":"fotos/p14.jpg"},{"id":15,"n":"Sweater tipo teddy","b":"Bershka","c":"Sweaters y chalecos","p":12990,"s":["M"],"co":["Crema/hueso"],"st":"Sí","d":"Tejido trenzado","note":"","img":"fotos/p15.jpg"},{"id":16,"n":"Vestido verde","b":"Bershka","c":"Vestidos","p":11990,"s":["XS"],"co":["Verde"],"st":"Sí","d":"Tirantes finos, calce ajustado","note":"","img":"fotos/p16.jpg"},{"id":17,"n":"Top con argollas","b":"Bershka","c":"Tops y poleras","p":10990,"s":["L"],"co":["Blanco"],"st":"Sí","d":"Detalles de argolla frontal","note":"Calza como M","img":"fotos/p17.jpg"},{"id":18,"n":"Palazzo","b":"Bershka","c":"Pantalones","p":10990,"s":["XS"],"co":["Azul /tie-dye"],"st":"Sí","d":"Cintura elasticada","note":"","img":"fotos/p18.jpg"},{"id":19,"n":"Camisa top","b":"Bershka","c":"Tops y poleras","p":10990,"s":["S"],"co":["Blanco"],"st":"Sí","d":"Manga larga, con botones y corte top","note":"","img":"fotos/p19.jpg"},{"id":20,"n":"Vestido negro","b":"Bershka","c":"Vestidos","p":11990,"s":["M"],"co":["Negro"],"st":"Sí","d":"Elasticado con aberturas en el frente y tirantes finos","note":"","img":"fotos/p20.jpg"},{"id":21,"n":"Jeans","b":"Bershka","c":"Jeans","p":15990,"s":["40"],"co":["Beige"],"st":"Sí","d":"Denim corte ancho","note":"","img":"fotos/p21.jpg"},{"id":22,"n":"Sweater","b":"H&M","c":"Sweaters y chalecos","p":12990,"s":["S"],"co":["Burdeo","Gris"],"st":"Sí","d":"Tejido acanalado con detalle cruzado/nudo en escote","note":"Calza como M","img":"fotos/p22.jpg"},{"id":23,"n":"Jeans skinny","b":"Bershka","c":"Jeans","p":13990,"s":["34"],"co":["Azul"],"st":"Sí","d":"Jeans tipo skinny tiro alto, corte recto","note":"","img":"fotos/p23.jpg"},{"id":24,"n":"Jeans tipo palazzo","b":"Bershka","c":"Jeans","p":15990,"s":["36"],"co":["Azul"],"st":"Sí","d":"Denim tiro alto con pinzas","note":"","img":"fotos/p24.jpg"},{"id":25,"n":"Falda de tela","b":"Bershka","c":"Faldas","p":10990,"s":["L"],"co":["Beige/burdeo"],"st":"Sí","d":"Tela liviana no rigida, estampado de rayas verticales con nudo frontal","note":"Calza como M","img":"fotos/p25.jpg"},{"id":26,"n":"Straight Jeans","b":"Bershka","c":"Jeans","p":13990,"s":["32"],"co":["Negro"],"st":"Sí","d":"Corte straight","note":"","img":"fotos/p26.jpg"},{"id":27,"n":"Camisa","b":"Bershka","c":"Tops y poleras","p":10990,"s":["XS"],"co":["Blanco"],"st":"Sí","d":"Tela con relieve y manga larga con botones","note":"","img":"fotos/p27.jpg"},{"id":28,"n":"Short de tela","b":"Bershka","c":"Shorts","p":10990,"s":["32"],"co":["Café"],"st":"Sí","d":"Tela fresca, con pinzas frontales","note":"","img":"fotos/p28.jpg"},{"id":29,"n":"Corset con cadenas","b":"Bershka","c":"Tops y poleras","p":10990,"s":["M"],"co":["Negro"],"st":"Sí","d":"Estilo corset de malla con detalle de cadena","note":"","img":"fotos/p29.jpg"},{"id":30,"n":"Straight jeans ancho","b":"Bershka","c":"Jeans","p":15990,"s":["44"],"co":["Gris"],"st":"Sí","d":"Corte recto","note":"","img":"fotos/p30.jpg"},{"id":31,"n":"Enterito denim","b":"Bershka","c":"Jeans","p":11990,"s":["L"],"co":["Azul"],"st":"Sí","d":"Enterito denim fresco","note":"","img":"fotos/p31.jpg"},{"id":32,"n":"Top con lazos","b":"Bershka","c":"Tops y poleras","p":10990,"s":["XS"],"co":["Blanco"],"st":"Sí","d":"Top con lazos","note":"","img":"fotos/p32.jpg"},{"id":33,"n":"Conjuntos deportivos","b":"","c":"Conjuntos deportivos","p":13000,"s":["S/M","L/XL"],"co":["Burdeo","Negro","Gris","Beige","Azul","Lila"],"st":"Pocas unidades","d":"Conjunto deportivo suplex","note":"","img":"fotos/p33.jpg"}];
+const WA="56976221750";
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+n.toLocaleString("es-CL");
+let cat="Todo",cart=[];
+try{cart=JSON.parse(localStorage.getItem("kc_cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("kc_cart",JSON.stringify(cart))}catch(e){}};
+const cats=["Todo",...new Set(P.map(p=>p.c))];
+const sel={};
+function renderCats(){$("cats").innerHTML=cats.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");}
+function card(p){
+  const s=sel[p.id]||(sel[p.id]={s:p.s.length===1?p.s[0]:null,co:p.co.length===1?p.co[0]:null});
+  const opts=(arr,k,lab)=>arr.length>1?`<div class="meta"><span class="lbl">${lab}</span>${arr.map(v=>`<button class="opt ${s[k]===v?"on":""}" data-id="${p.id}" data-k="${k}" data-v="${v}">${v}</button>`).join("")}</div>`:`<div class="meta"><span class="opt">${lab}: ${arr[0]}</span></div>`;
+  return `<article class="card"><div class="ph">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:`<span class="mono">${p.n[0]}</span><span class="soon">Foto pronto</span>`}${p.st!=="Sí"?`<span class="badge">${p.st}</span>`:""}</div>
+  <div class="body">${p.b?`<span class="brand">${p.b}</span>`:""}<h3 class="name">${p.n}</h3><p class="desc">${p.d}</p>
+  ${opts(p.s,"s","Talla")}${p.note?`<span class="note">${p.note}</span>`:""}${opts(p.co,"co","Color")}
+  <div class="foot"><span class="price">${fmt(p.p)}</span><button class="add" data-add="${p.id}">Agregar</button></div></div></article>`;
+}
+function renderGrid(){$("grid").innerHTML=P.filter(p=>cat==="Todo"||p.c===cat).map(card).join("");}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800);}
+function renderCart(){
+  $("count").textContent=cart.length;
+  $("items").innerHTML=cart.length?cart.map((c,i)=>`<div class="it"><div><b>${c.n}</b><small>Talla ${c.s} · ${c.co}</small><button class="rm" data-rm="${i}">Quitar</button></div><span>${fmt(c.p)}</span></div>`).join(""):`<p class="empty">Aún no agregas prendas.</p>`;
+  const sub=cart.reduce((a,c)=>a+c.p,0),env=cart.length?+$("ship").value:0;
+  $("sub").textContent=fmt(sub);$("env").textContent=env?fmt(env):"$0";$("tot").textContent=fmt(sub+env);
+  $("dirL").style.display=$("ship").value==="0"?"none":"flex";
+  $("send").disabled=!cart.length;save();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.c){cat=t.dataset.c;renderCats();renderGrid();return}
+  if(t.dataset.k){sel[t.dataset.id][t.dataset.k]=t.dataset.v;renderGrid();return}
+  if(t.dataset.add){const p=P.find(x=>x.id==t.dataset.add),s=sel[p.id];
+    if(!s.s){toast("Elige una talla");return} if(!s.co){toast("Elige un color");return}
+    cart.push({id:p.id,n:p.n,p:p.p,s:s.s,co:s.co});renderCart();toast("Agregado a tu pedido");
+    t.textContent="✓ Agregado";t.classList.add("done");setTimeout(()=>{t.textContent="Agregar";t.classList.remove("done")},1200);return}
+  if(t.dataset.rm){cart.splice(+t.dataset.rm,1);renderCart();return}
+});
+const open=v=>{$("drawer").classList.toggle("on",v);$("scrim").classList.toggle("on",v)};
+$("openCart").onclick=()=>open(true);$("closeCart").onclick=()=>open(false);$("scrim").onclick=()=>open(false);
+$("ship").onchange=renderCart;
+$("send").onclick=()=>{
+  const sub=cart.reduce((a,c)=>a+c.p,0),env=+$("ship").value,o=$("ship").selectedOptions[0].text;
+  let m="Hola Krishna Closet! Quiero hacer este pedido:\n\n"+cart.map(c=>`• ${c.n} — talla ${c.s} — ${c.co} — ${fmt(c.p)}`).join("\n");
+  m+=`\n\nPrendas: ${fmt(sub)}\nEntrega: ${o}\nTotal: ${fmt(sub+env)}\nPago: ${$("pay").value}`;
+  if($("nom").value.trim())m+=`\nNombre: ${$("nom").value.trim()}`;
+  if(env&&$("dir").value.trim())m+=`\nDirección: ${$("dir").value.trim()}`;
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
+};
+renderCats();renderGrid();renderCart();
+</script>
+</body>
+</html>
